@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Łoś Smash &amp; Ribs Wieliczka</title>
+  <meta name="description" content="Menu Łoś Smash & Ribs: smash burgery, specjały Łosia, żeberka, frytki, sosy i napoje. Oficjalne zamówienia online.">
+  <link rel="canonical" href="menu.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Menu | Łoś Smash & Ribs">
+  <meta property="og:description" content="Zobacz smash burgery, żeberka i specjały Łosia.">
+  <meta property="og:url" content="menu.html">
+  <meta property="og:image" content="assets/images/provided/instagram-smash-duo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Menu Łoś Smash & Ribs">
+  <meta name="twitter:description" content="Smash burgery, żeberka, frytki, sosy i napoje w Wieliczce.">
+  <meta name="twitter:image" content="assets/images/provided/instagram-smash-duo.jpg">
+  <link rel="icon" href="assets/logo/logo-oficjalne.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Łoś Smash & Ribs",
+    "servesCuisine": ["Smash burgery", "Żeberka BBQ", "Street food"],
+    "address": {"@type": "PostalAddress", "streetAddress": "Osiedle Karola Szymanowskiego 3C", "postalCode": "32-020", "addressLocality": "Wieliczka", "addressCountry": "PL"},
+    "sameAs": ["https://www.instagram.com/los_smash.ribs/", "https://www.facebook.com/p/%C5%81o%C5%9B-Smash-Ribs-61589989844638/", "https://www.tiktok.com/@los.smash_ribs"],
+    "telephone": "+48 530 506 888",
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"12:00","closes":"21:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"12:30","closes":"21:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"21:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:30","closes":"19:00"}
+    ],
+    "aggregateRating": {"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"63","bestRating":"5"},
+    "hasMenu": "https://lossmashribs.order.app.hd.digital/menus"
+  }
+  </script>
+</head>
+<body data-page="menu">
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header" data-header>
+    <nav class="navbar" aria-label="Główna nawigacja">
+      <a class="brand" href="index.html" aria-label="Łoś Smash & Ribs - strona główna"><img src="assets/logo/logo-oficjalne.png" alt="" width="44" height="44"><span><strong>ŁOŚ</strong><small>SMASH &amp; RIBS</small></span></a>
+      <button class="nav-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><a href="index.html" data-nav="home">Strona główna</a><a href="menu.html" data-nav="menu">Menu</a><a href="opinie.html" data-nav="opinie">Opinie</a><a href="kontakt.html" data-nav="kontakt">Kontakt</a><a class="btn btn--call btn--sm" href="tel:+48530506888" aria-label="Zadzwoń pod numer 530 506 888">Zadzwoń</a><a class="btn btn--gold btn--sm" href="https://lossmashribs.order.app.hd.digital/menus" target="_blank" rel="noopener">Zamów online</a></div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-hero__media"><img src="assets/images/provided/instagram-smash-duo.jpg" alt="Dwa smash burgery przygotowane przez Łoś Smash &amp; Ribs" decoding="async"></div>
+      <div class="container page-hero__inner">
+        <p class="eyebrow reveal">Pełne menu · aktualne ceny</p>
+        <h1 class="reveal">Wybierz swój konkretny zestaw.</h1>
+        <p class="reveal">Składy, warianty i ceny zostały przepisane z aktualnej karty lokalu. Zamów dokładnie tak, jak lubisz.</p>
+        <a class="btn btn--gold magnetic reveal" href="https://lossmashribs.order.app.hd.digital/menus" target="_blank" rel="noopener">Oficjalne zamówienia online</a>
+      </div>
+    </section>
+
+    <section class="menu-layout section">
+      <div class="container">
+        <div class="menu-toolbar reveal" aria-label="Kategorie menu">
+          <button type="button" class="is-active" data-menu-filter="all">Wszystko</button>
+          <button type="button" data-menu-filter="smash-burgery">Smash Burgery</button>
+          <button type="button" data-menu-filter="specjaly-losia">Specjały Łosia</button>
+          <button type="button" data-menu-filter="zeberka">Żeberka</button>
+          <button type="button" data-menu-filter="frytki-i-przekaski">Frytki i przekąski</button>
+          <button type="button" data-menu-filter="sosy">Sosy</button>
+          <button type="button" data-menu-filter="napoje">Napoje</button>
+        </div>
+        <div class="menu-root" id="menuRoot" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grill" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div><a class="brand brand--footer" href="index.html"><img src="assets/logo/logo-oficjalne.png" alt="" width="44" height="44"><span><strong>ŁOŚ</strong><small>SMASH &amp; RIBS</small></span></a><p>Smash burgery, żeberka i street food z ogniem w Wieliczce.</p></div>
+      <nav aria-label="Nawigacja w stopce"><a href="index.html">Strona główna</a><a href="menu.html">Menu</a><a href="opinie.html">Opinie</a><a href="kontakt.html">Kontakt</a></nav>
+      <div><p>Osiedle Karola Szymanowskiego 3C<br>32-020 Wieliczka<br><a href="tel:+48530506888">530 506 888</a></p><a href="https://www.instagram.com/los_smash.ribs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/p/%C5%81o%C5%9B-Smash-Ribs-61589989844638/" target="_blank" rel="noopener">Facebook</a><a href="https://lossmashribs.order.app.hd.digital/menus" target="_blank" rel="noopener">Zamówienia online</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Łoś Smash &amp; Ribs</span><span>Wieliczka · Małopolska</span></div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

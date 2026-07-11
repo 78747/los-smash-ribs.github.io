@@ -1,0 +1,19 @@
+{
+  "name": "Łoś Smash & Ribs",
+  "short_name": "Łoś",
+  "description": "Smash burgery, żeberka i street food w Wieliczce.",
+  "lang": "pl",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "assets/logo/logo-oficjalne.png",
+      "sizes": "150x150",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" role="img" aria-labelledby="title desc">
+  <title id="title">Logo Łoś Smash &amp; Ribs</title>
+  <desc id="desc">Typograficzny znak ŁOŚ z subtelnymi rogami łosia.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#97702F"/>
+      <stop offset=".45" stop-color="#F0CB78"/>
+      <stop offset="1" stop-color="#D6A84B"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="140" rx="16" fill="#080808"/>
+  <path d="M102 43c-23-20-48-24-73-15 25 4 44 16 57 37-25-8-48-7-70 3 34 0 58 11 73 34M258 43c23-20 48-24 73-15-25 4-44 16-57 37 25-8 48-7 70 3-34 0-58 11-73 34" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="180" y="83" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="62" letter-spacing="7" fill="#F4EBDD">ŁOŚ</text>
+  <text x="180" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="5" fill="url(#gold)">SMASH &amp; RIBS</text>
+</svg>
