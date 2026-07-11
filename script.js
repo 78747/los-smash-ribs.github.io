@@ -103,11 +103,8 @@
     initTilt();
     initMagneticButtons();
     initCursor();
-    initLightbox();
-    initGalleryFilters();
     initMenuFilters();
-    initStaticForm();
-  });
+});
 
   function initPreloader() {
     const preloader = document.querySelector(".preloader");
@@ -309,23 +306,78 @@
     `;
   }
   function initMenuFilters() {
-    const buttons = document.querySelectorAll("[data-menu-filter]");
-    const sections = document.querySelectorAll("[data-menu-category]");
-    if (!buttons.length || !sections.length) return;
+    const toolbar = document.querySelector(".menu-toolbar");
+    const buttons = Array.from(document.querySelectorAll("[data-menu-filter]"));
+    const sections = Array.from(document.querySelectorAll("[data-menu-category]"));
+    if (!toolbar || !buttons.length || !sections.length) return;
+
+    let activeFilter = buttons.find((button) => button.classList.contains("is-active"))?.dataset.menuFilter || "all";
+    const setActiveButton = (id, force = false) => {
+      if (!force && activeFilter === id) return;
+      activeFilter = id;
+      buttons.forEach((button) => {
+        const isActive = button.dataset.menuFilter === id;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-current", isActive ? "true" : "false");
+      });
+      const active = buttons.find((button) => button.dataset.menuFilter === id);
+      if (active) {
+        active.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest", inline: "center" });
+      }
+    };
+
+    const getScrollOffset = () => {
+      const nav = document.querySelector(".site-header");
+      const toolbarHeight = toolbar.getBoundingClientRect().height;
+      const navHeight = nav ? nav.getBoundingClientRect().height : 0;
+      return Math.ceil(navHeight + toolbarHeight + 28);
+    };
+
+    const scrollToTarget = (target) => {
+      const top = target.getBoundingClientRect().top + window.scrollY - getScrollOffset();
+      window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
+    };
 
     buttons.forEach((button) => {
-      button.addEventListener("click", () => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
         const filter = button.dataset.menuFilter;
-        buttons.forEach((item) => item.classList.toggle("is-active", item === button));
-        sections.forEach((section) => {
-          const show = filter === "all" || section.dataset.menuCategory === filter;
-          section.hidden = !show;
-        });
-
         const target = filter === "all" ? document.querySelector(".menu-layout") : document.getElementById(filter);
-        if (target) target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        if (!target) return;
+        setActiveButton(filter);
+        scrollToTarget(target);
       });
     });
+
+    let ticking = false;
+    const updateActiveFromScroll = () => {
+      ticking = false;
+      const offset = getScrollOffset() + 12;
+      const firstSection = sections[0];
+
+      if (firstSection && window.scrollY < firstSection.offsetTop - offset - 80) {
+        setActiveButton("all");
+        return;
+      }
+
+      let current = sections[0].dataset.menuCategory;
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= offset) {
+          current = section.dataset.menuCategory;
+        }
+      });
+      setActiveButton(current);
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActiveFromScroll);
+      }
+    }, { passive: true });
+
+    setActiveButton(activeFilter, true);
+    updateActiveFromScroll();
   }
 
   function escapeHtml(value) {

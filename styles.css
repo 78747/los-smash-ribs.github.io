@@ -1304,7 +1304,11 @@ h1,
 }
 
 .menu-toolbar button,
+.menu-toolbar a,
 .filter-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 auto;
   min-height: 44px;
   padding: 0 15px;
@@ -1316,11 +1320,15 @@ h1,
   font-size: .82rem;
   font-weight: 900;
   cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
   transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
 }
 
 .menu-toolbar button:hover,
 .menu-toolbar button.is-active,
+.menu-toolbar a:hover,
+.menu-toolbar a.is-active,
 .filter-bar button:hover,
 .filter-bar button.is-active {
   color: #080808;
